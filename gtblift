@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTB LIFT - Soluciones de Maquinaria Pesada</title>
+    <!-- Incluye el CDN de Tailwind CSS para un diseño moderno y responsivo -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .form-hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <!-- Contenedor principal del sitio web -->
+    <div class="w-full max-w-2xl bg-white rounded-xl shadow-lg p-8 space-y-6">
+
+        <!-- Página de Bienvenida -->
+        <div id="welcomePage" class="page active text-center space-y-8">
+            <div class="flex justify-center mb-6">
+                <!-- Logotipo de texto estilizado -->
+                <div class="flex items-center text-4xl font-bold">
+                    <span class="text-red-600">GTB</span>
+                    <span class="text-yellow-500">LIFT</span>
+                </div>
+            </div>
+            <p class="text-lg text-gray-600">Bienvenido. Por favor, selecciona el tipo de equipo que te interesa para continuar.</p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <button data-page="articulatedCraneForm" class="page-link w-full px-6 py-4 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300">
+                    Grúa Articulada
+                </button>
+                <button data-page="industrialCraneForm" class="page-link w-full px-6 py-4 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300">
+                    Grúa Industrial
+                </button>
+                <button data-page="specializedTransportForm" class="page-link w-full px-6 py-4 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300">
+                    Transporte Especializado
+                </button>
+                <button data-page="forkliftForm" class="page-link w-full px-6 py-4 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300">
+                    Montacargas
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulario para Grúa Articulada -->
+        <div id="articulatedCraneForm" class="page">
+            <div class="flex justify-center mb-6">
+                <!-- Logotipo de texto estilizado -->
+                <div class="flex items-center text-4xl font-bold">
+                    <span class="text-red-600">GTB</span>
+                    <span class="text-yellow-500">LIFT</span>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Formulario para Grúa Articulada</h2>
+            <form id="formArticulated" class="space-y-6">
+                <div>
+                    <label for="nameArticulated" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                    <input type="text" id="nameArticulated" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="companyArticulated" class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Compañía</label>
+                    <input type="text" id="companyArticulated" name="company" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="positionArticulated" class="block text-sm font-medium text-gray-700 mb-1">Puesto</label>
+                    <input type="text" id="positionArticulated" name="position" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="phoneArticulated" class="block text-sm font-medium text-gray-700 mb-1">Teléfono de Contacto</label>
+                    <input type="tel" id="phoneArticulated" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="emailArticulated" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                    <input type="email" id="emailArticulated" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="locationArticulated" class="block text-sm font-medium text-gray-700 mb-1">Ubicación de la Maniobra</label>
+                    <input type="text" id="locationArticulated" name="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="destinationArticulated" class="block text-sm font-medium text-gray-700 mb-1">Ubicación destino (Solo si aplica Traslado)</label>
+                    <input type="text" id="destinationArticulated" name="destination" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500">
+                </div>
+                <div>
+                    <label for="maneuverTypeArticulated" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Maniobra</label>
+                    <input type="text" id="maneuverTypeArticulated" name="maneuverType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="cargoDescriptionArticulated" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la carga</label>
+                    <textarea id="cargoDescriptionArticulated" name="cargoDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="cargoCountArticulated" class="block text-sm font-medium text-gray-700 mb-1">Cuántas cargas son</label>
+                    <input type="number" id="cargoCountArticulated" name="cargoCount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="cargoDimensionsArticulated" class="block text-sm font-medium text-gray-700 mb-1">Dimensiones de la Carga (Alto, Largo, Ancho)</label>
+                    <input type="text" id="cargoDimensionsArticulated" name="cargoDimensions" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 2m x 5m x 1.5m" required>
+                </div>
+                <div>
+                    <label for="cargoWeightArticulated" class="block text-sm font-medium text-gray-700 mb-1">Peso de la carga</label>
+                    <input type="text" id="cargoWeightArticulated" name="cargoWeight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 10 toneladas" required>
+                </div>
+                <div>
+                    <label for="maneuverDescriptionArticulated" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la Maniobra</label>
+                    <textarea id="maneuverDescriptionArticulated" name="maneuverDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="restrictionsArticulated" class="block text-sm font-medium text-gray-700 mb-1">¿Hay restricciones para operar?</label>
+                    <textarea id="restrictionsArticulated" name="restrictions" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. Espacio limitado, altura de cables, etc."></textarea>
+                </div>
+                <div>
+                    <label for="dateArticulated" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la maniobra</label>
+                    <input type="date" id="dateArticulated" name="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="timeArticulated" class="block text-sm font-medium text-gray-700 mb-1">Horario de la maniobra</label>
+                    <input type="time" id="timeArticulated" name="time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+
+                <button type="submit" class="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                    Enviar
+                </button>
+                <button type="button" data-page="welcomePage" class="page-link w-full px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors duration-300 mt-2">
+                    Volver
+                </button>
+            </form>
+            <div id="successArticulated" class="hidden text-center text-green-600 font-semibold p-4 rounded-lg bg-green-50 mt-4">
+                ¡Gracias! Tu solicitud ha sido enviada.
+                <button type="button" data-page="welcomePage" class="page-link mt-4 px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors duration-300">
+                    Regresar al inicio
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulario para Grúa Industrial -->
+        <div id="industrialCraneForm" class="page">
+            <div class="flex justify-center mb-6">
+                <div class="flex items-center text-4xl font-bold">
+                    <span class="text-red-600">GTB</span>
+                    <span class="text-yellow-500">LIFT</span>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Formulario para Grúa Industrial</h2>
+            <form id="formIndustrial" class="space-y-6">
+                <div>
+                    <label for="nameIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                    <input type="text" id="nameIndustrial" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="companyIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Compañía</label>
+                    <input type="text" id="companyIndustrial" name="company" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="positionIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Puesto</label>
+                    <input type="text" id="positionIndustrial" name="position" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="phoneIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Teléfono de Contacto</label>
+                    <input type="tel" id="phoneIndustrial" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="emailIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                    <input type="email" id="emailIndustrial" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="locationIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Ubicación de la Maniobra</label>
+                    <input type="text" id="locationIndustrial" name="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="maneuverTypeIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Maniobra</label>
+                    <input type="text" id="maneuverTypeIndustrial" name="maneuverType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="cargoDescriptionIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la carga</label>
+                    <textarea id="cargoDescriptionIndustrial" name="cargoDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="cargoCountIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Cuántas cargas son</label>
+                    <input type="number" id="cargoCountIndustrial" name="cargoCount" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="cargoDimensionsIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Dimensiones de la Carga (Alto, Largo, Ancho)</label>
+                    <input type="text" id="cargoDimensionsIndustrial" name="cargoDimensions" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 2m x 5m x 1.5m" required>
+                </div>
+                <div>
+                    <label for="cargoWeightIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Peso de la carga</label>
+                    <input type="text" id="cargoWeightIndustrial" name="cargoWeight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 10 toneladas" required>
+                </div>
+                <div>
+                    <label for="maneuverDescriptionIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la Maniobra</label>
+                    <textarea id="maneuverDescriptionIndustrial" name="maneuverDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="restrictionsIndustrial" class="block text-sm font-medium text-gray-700 mb-1">¿Hay restricciones para operar?</label>
+                    <textarea id="restrictionsIndustrial" name="restrictions" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. Espacio limitado, altura de cables, etc."></textarea>
+                </div>
+                <div>
+                    <label for="dateIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la maniobra</label>
+                    <input type="date" id="dateIndustrial" name="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="timeIndustrial" class="block text-sm font-medium text-gray-700 mb-1">Horario de la maniobra</label>
+                    <input type="time" id="timeIndustrial" name="time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <button type="submit" class="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                    Enviar
+                </button>
+                <button type="button" data-page="welcomePage" class="page-link w-full px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors duration-300 mt-2">
+                    Volver
+                </button>
+            </form>
+            <div id="successIndustrial" class="hidden text-center text-green-600 font-semibold p-4 rounded-lg bg-green-50 mt-4">
+                ¡Gracias! Tu solicitud ha sido enviada.
+                <button type="button" data-page="welcomePage" class="page-link mt-4 px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors duration-300">
+                    Regresar al inicio
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulario para Transporte Especializado -->
+        <div id="specializedTransportForm" class="page">
+            <div class="flex justify-center mb-6">
+                <div class="flex items-center text-4xl font-bold">
+                    <span class="text-red-600">GTB</span>
+                    <span class="text-yellow-500">LIFT</span>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Formulario para Transporte Especializado</h2>
+            <form id="formSpecialized" class="space-y-6">
+                <div>
+                    <label for="nameSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                    <input type="text" id="nameSpecialized" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="companySpecialized" class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Compañía</label>
+                    <input type="text" id="companySpecialized" name="company" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="positionSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Puesto</label>
+                    <input type="text" id="positionSpecialized" name="position" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="phoneSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Teléfono de Contacto</label>
+                    <input type="tel" id="phoneSpecialized" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="emailSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                    <input type="email" id="emailSpecialized" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="locationSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Ubicación de la Maniobra</label>
+                    <input type="text" id="locationSpecialized" name="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="destinationSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Ubicación destino</label>
+                    <input type="text" id="destinationSpecialized" name="destination" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Solo si aplica Traslado">
+                </div>
+                <div>
+                    <label for="maneuverTypeSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Tipo de Maniobra</label>
+                    <input type="text" id="maneuverTypeSpecialized" name="maneuverType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="cargoDescriptionSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la carga</label>
+                    <textarea id="cargoDescriptionSpecialized" name="cargoDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="cargoDimensionsSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Dimensiones de la Carga (Alto, Largo, Ancho)</label>
+                    <input type="text" id="cargoDimensionsSpecialized" name="cargoDimensions" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 2m x 5m x 1.5m" required>
+                </div>
+                <div>
+                    <label for="cargoWeightSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Peso de la carga</label>
+                    <input type="text" id="cargoWeightSpecialized" name="cargoWeight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 10 toneladas" required>
+                </div>
+                <div>
+                    <label for="restrictionsSpecialized" class="block text-sm font-medium text-gray-700 mb-1">¿Hay restricciones para operar?</label>
+                    <textarea id="restrictionsSpecialized" name="restrictions" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. Espacio limitado, altura de cables, etc."></textarea>
+                </div>
+                <div>
+                    <label for="dateSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la maniobra</label>
+                    <input type="date" id="dateSpecialized" name="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="timeSpecialized" class="block text-sm font-medium text-gray-700 mb-1">Horario de la maniobra</label>
+                    <input type="time" id="timeSpecialized" name="time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <button type="submit" class="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                    Enviar
+                </button>
+                <button type="button" data-page="welcomePage" class="page-link w-full px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors duration-300 mt-2">
+                    Volver
+                </button>
+            </form>
+            <div id="successSpecialized" class="hidden text-center text-green-600 font-semibold p-4 rounded-lg bg-green-50 mt-4">
+                ¡Gracias! Tu solicitud ha sido enviada.
+                <button type="button" data-page="welcomePage" class="page-link mt-4 px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors duration-300">
+                    Regresar al inicio
+                </button>
+            </div>
+        </div>
+
+        <!-- Formulario para Montacargas -->
+        <div id="forkliftForm" class="page">
+            <div class="flex justify-center mb-6">
+                <div class="flex items-center text-4xl font-bold">
+                    <span class="text-red-600">GTB</span>
+                    <span class="text-yellow-500">LIFT</span>
+                </div>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 text-center mb-6">Formulario para Montacargas</h2>
+            <form id="formForklift" class="space-y-6">
+                <div>
+                    <label for="nameForklift" class="block text-sm font-medium text-gray-700 mb-1">Nombre</label>
+                    <input type="text" id="nameForklift" name="name" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="positionForklift" class="block text-sm font-medium text-gray-700 mb-1">Puesto</label>
+                    <input type="text" id="positionForklift" name="position" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="phoneForklift" class="block text-sm font-medium text-gray-700 mb-1">Teléfono de Contacto</label>
+                    <input type="tel" id="phoneForklift" name="phone" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="locationForklift" class="block text-sm font-medium text-gray-700 mb-1">Ubicación de la Maniobra</label>
+                    <input type="text" id="locationForklift" name="location" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="maneuverTypeForklift" class="block text-sm font-medium text-gray-700 mb-1">La maniobra será por hora o jornada</label>
+                    <select id="maneuverTypeForklift" name="maneuverType" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                        <option value="">Seleccione una opción</option>
+                        <option value="por_hora">Por hora</option>
+                        <option value="por_jornada">Por jornada</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="cargoDescriptionForklift" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la carga</label>
+                    <textarea id="cargoDescriptionForklift" name="cargoDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="cargoDimensionsForklift" class="block text-sm font-medium text-gray-700 mb-1">Dimensiones de la Carga (Alto, Largo, Ancho)</label>
+                    <input type="text" id="cargoDimensionsForklift" name="cargoDimensions" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 2m x 5m x 1.5m" required>
+                </div>
+                <div>
+                    <label for="cargoWeightForklift" class="block text-sm font-medium text-gray-700 mb-1">Peso de la carga</label>
+                    <input type="text" id="cargoWeightForklift" name="cargoWeight" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" placeholder="Ej. 10 toneladas" required>
+                </div>
+                <div>
+                    <label for="maneuverDescriptionForklift" class="block text-sm font-medium text-gray-700 mb-1">Descripción de la Maniobra</label>
+                    <textarea id="maneuverDescriptionForklift" name="maneuverDescription" rows="3" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required></textarea>
+                </div>
+                <div>
+                    <label for="dateForklift" class="block text-sm font-medium text-gray-700 mb-1">Fecha de la maniobra</label>
+                    <input type="date" id="dateForklift" name="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="timeForklift" class="block text-sm font-medium text-gray-700 mb-1">Horario de la maniobra</label>
+                    <input type="time" id="timeForklift" name="time" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="companyForklift" class="block text-sm font-medium text-gray-700 mb-1">Nombre de la Compañía</label>
+                    <input type="text" id="companyForklift" name="company" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <div>
+                    <label for="emailForklift" class="block text-sm font-medium text-gray-700 mb-1">Correo Electrónico</label>
+                    <input type="email" id="emailForklift" name="email" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-red-500" required>
+                </div>
+                <button type="submit" class="w-full px-6 py-3 bg-red-600 text-white font-semibold rounded-lg shadow-md hover:bg-red-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2">
+                    Enviar
+                </button>
+                <button type="button" data-page="welcomePage" class="page-link w-full px-6 py-3 bg-gray-200 text-gray-700 font-semibold rounded-lg hover:bg-gray-300 transition-colors duration-300 mt-2">
+                    Volver
+                </button>
+            </form>
+            <div id="successForklift" class="hidden text-center text-green-600 font-semibold p-4 rounded-lg bg-green-50 mt-4">
+                ¡Gracias! Tu solicitud ha sido enviada.
+                <button type="button" data-page="welcomePage" class="page-link mt-4 px-6 py-3 bg-red-600 text-white font-semibold rounded-lg hover:bg-red-700 transition-colors duration-300">
+                    Regresar al inicio
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module">
+        // Importa las funciones necesarias de Firebase Firestore y Auth
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        
+        // Define las variables globales para el entorno de la aplicación
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+
+        // Inicializa Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const auth = getAuth(app);
+
+        // Se usa para autenticar al usuario de forma anónima
+        let userId = null;
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+                console.log("Usuario autenticado con UID:", userId);
+            } else {
+                console.log("No hay usuario autenticado, iniciando sesión anónima.");
+                try {
+                    if (initialAuthToken) {
+                        await signInWithCustomToken(auth, initialAuthToken);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                } catch (error) {
+                    console.error("Error al iniciar sesión anónima o con token:", error);
+                }
+            }
+        });
+
+        // Función para mostrar la página correcta y ocultar las demás
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            const currentPage = document.getElementById(pageId);
+            if (currentPage) {
+                currentPage.classList.add('active');
+            } else {
+                console.error(`Error: La página con el ID '${pageId}' no fue encontrada.`);
+            }
+
+            // Oculta todos los mensajes de éxito y vuelve a mostrar los formularios
+            const forms = document.querySelectorAll('form');
+            forms.forEach(form => form.classList.remove('form-hidden'));
+            const successMessages = document.querySelectorAll('[id^="success"]');
+            successMessages.forEach(message => message.classList.add('hidden'));
+        }
+
+        // Función para guardar los datos en Firestore
+        async function saveFormDataToFirestore(formName, formData) {
+            if (!userId) {
+                console.error("Error: El usuario no está autenticado. No se pueden guardar los datos.");
+                return false;
+            }
+
+            const collectionName = formName.toLowerCase();
+            const collectionPath = `/artifacts/${appId}/public/data/${collectionName}`;
+
+            try {
+                const docRef = await addDoc(collection(db, collectionPath), {
+                    ...formData,
+                    timestamp: new Date()
+                });
+                console.log("Documento escrito con ID:", docRef.id);
+                return true;
+            } catch (e) {
+                console.error("Error al añadir documento: ", e);
+                return false;
+            }
+        }
+
+        // Función para manejar el envío de los formularios
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formId = form.id;
+            const submitButton = form.querySelector('button[type="submit"]');
+
+            // Muestra el estado de carga del botón
+            submitButton.disabled = true;
+            submitButton.textContent = 'Enviando...';
+
+            // Captura los datos de todos los campos del formulario
+            const formData = {};
+            new FormData(form).forEach((value, key) => {
+                formData[key] = value;
+            });
+
+            // Determina el nombre de la colección basado en el ID del formulario
+            let collectionName = '';
+            if (formId === 'formArticulated') {
+                collectionName = 'articulatedCranes';
+            } else if (formId === 'formIndustrial') {
+                collectionName = 'industrialCranes';
+            } else if (formId === 'formSpecialized') {
+                collectionName = 'specializedTransports';
+            } else if (formId === 'formForklift') {
+                collectionName = 'forklifts';
+            }
+
+            // Llama a la función para guardar los datos
+            const success = await saveFormDataToFirestore(collectionName, formData);
+
+            // Restaura el botón a su estado normal
+            submitButton.disabled = false;
+            submitButton.textContent = 'Enviar';
+
+            if (success) {
+                // Muestra el mensaje de éxito y oculta el formulario
+                const successMessage = document.getElementById(`success${formId.substring(4)}`);
+                successMessage.classList.remove('hidden');
+                form.classList.add('form-hidden');
+                form.reset();
+            } else {
+                // Manejar el caso de error
+                console.error('El envío del formulario falló.');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Asocia la función de envío a cada formulario
+            document.getElementById('formArticulated').addEventListener('submit', handleFormSubmit);
+            document.getElementById('formIndustrial').addEventListener('submit', handleFormSubmit);
+            document.getElementById('formSpecialized').addEventListener('submit', handleFormSubmit);
+            document.getElementById('formForklift').addEventListener('submit', handleFormSubmit);
+
+            // Asocia los event listeners a los botones de navegación
+            const pageLinks = document.querySelectorAll('.page-link');
+            pageLinks.forEach(button => {
+                button.addEventListener('click', () => {
+                    const pageId = button.dataset.page;
+                    showPage(pageId);
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
